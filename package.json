@@ -1,0 +1,17 @@
+{
+  "name": "she-can-foundation-app",
+  "version": "1.0.0",
+  "description": "Application form and admin panel for She Can Foundation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5",
+    "express-session": "^1.18.0",
+    "mongoose": "^8.4.1"
+  }
+}

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | She Can Foundation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+
+  <!-- LOGIN CONTAINER -->
+  <div id="login-container" class="admin-login-body">
+    <div class="card login-card">
+      <div class="login-header">
+        <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 1.5rem;">
+          She Can Foundation<span class="logo-dot"></span>
+        </a>
+        <h2>Admin Login</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">Sign in to review applications and manage records.</p>
+      </div>
+
+      <div class="login-error" id="login-error-banner">Invalid credentials. Please try again.</div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" id="username" class="input-control" placeholder="admin" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 2rem;">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="input-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem;">Authenticate</button>
+      </form>
+      
+      <p style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem;">
+        <a href="index.html" style="color: var(--text-secondary); text-decoration: none;">&larr; Return to main site</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD CONTAINER (Hidden by default) -->
+  <div id="dashboard-container" class="admin-container" style="display: none;">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <a href="index.html" class="logo" style="margin-bottom: 2rem;">
+        She Can Foundation<span class="logo-dot"></span>
+      </a>
+      
+      <nav style="flex-grow: 1;">
+        <ul class="admin-nav">
+          <li>
+            <a href="#" class="admin-nav-link active">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2zm0-4H7V7h10v2zm0 8H7v-2h10v2z"/></svg>
+              Applications
+            </a>
+          </li>
+          <li>
+            <a href="index.html" class="admin-nav-link">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              Public Site
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div style="border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <button id="logout-btn" class="btn btn-secondary" style="width: 100%; padding: 0.6rem; font-size: 0.9rem;">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <h1 style="font-size: 2rem; font-weight: 700;">Internship Selection Panel</h1>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">Manage form responses and candidate files.</p>
+        </div>
+        <div class="admin-user">
+          <span style="font-family: var(--font-secondary); font-size: 0.9rem; color: var(--text-secondary);">Logged in as: <strong id="admin-user-display" style="color: var(--text-primary);">admin</strong></span>
+        </div>
+      </header>
+
+      <!-- Metrics Cards -->
+      <section class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon total">
+            <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.83 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <div class="admin-stat-info">
+            <h4>Total Applications</h4>
+            <p id="stat-total">0</p>
+          </div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon pending">
+            <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <div class="admin-stat-info">
+            <h4>Pending Review</h4>
+            <p id="stat-pending">0</p>
+          </div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon reviewed">
+            <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          </div>
+          <div class="admin-stat-info">
+            <h4>Reviewed</h4>
+            <p id="stat-reviewed">0</p>
+          </div>
+        </div>
+
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon shortlisted">
+            <svg fill="currentColor" viewBox="0 0 24 24" width="24" height="24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <div class="admin-stat-info">
+            <h4>Shortlisted</h4>
+            <p id="stat-shortlisted">0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Control Bar -->
+      <section class="admin-control-bar">
+        <div class="admin-search-wrapper">
+          <svg class="admin-search-icon" fill="currentColor" viewBox="0 0 24 24" width="18" height="18"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input type="text" id="search-input" class="admin-search-input" placeholder="Search by name, email, or content...">
+        </div>
+
+        <div class="admin-filters">
+          <!-- Interest Filter -->
+          <select id="filter-interest" class="admin-action-select" style="min-width: 160px;">
+            <option value="all">All Interest Areas</option>
+            <option value="Digital Initiatives">Digital Initiatives</option>
+            <option value="Education">Education Support</option>
+            <option value="Community Programs">Community Programs</option>
+            <option value="Other">Other Areas</option>
+          </select>
+
+          <!-- Status Filter -->
+          <select id="filter-status" class="admin-action-select" style="min-width: 140px;">
+            <option value="all">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Reviewed">Reviewed</option>
+            <option value="Shortlisted">Shortlisted</option>
+          </select>
+
+          <!-- Export CSV -->
+          <button id="export-csv-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem; display: flex; align-items: center; gap: 0.5rem;">
+            <svg fill="currentColor" viewBox="0 0 24 24" width="16" height="16"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </section>
+
+      <!-- Table Content -->
+      <section class="table-card">
+        <div class="table-wrapper">
+          <table id="submissions-table">
+            <thead>
+              <tr>
+                <th>Applicant Name</th>
+                <th>Contact Info</th>
+                <th>Interest Area</th>
+                <th style="width: 35%;">Statement of Purpose</th>
+                <th>Applied Date</th>
+                <th>Selection Status</th>
+                <th style="text-align: center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 3rem;">Loading records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // State storage variables
+    let submissionsList = [];
+    let authenticatedUser = null;
+
+    // DOM selectors
+    const loginContainer = document.getElementById('login-container');
+    const dashboardContainer = document.getElementById('dashboard-container');
+    const loginForm = document.getElementById('login-form');
+    const loginErrorBanner = document.getElementById('login-error-banner');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const adminUserDisplay = document.getElementById('admin-user-display');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    const tableBody = document.getElementById('table-body');
+    const searchInput = document.getElementById('search-input');
+    const filterInterest = document.getElementById('filter-interest');
+    const filterStatus = document.getElementById('filter-status');
+    const exportCsvBtn = document.getElementById('export-csv-btn');
+
+    // Stats Selectors
+    const statTotal = document.getElementById('stat-total');
+    const statPending = document.getElementById('stat-pending');
+    const statReviewed = document.getElementById('stat-reviewed');
+    const statShortlisted = document.getElementById('stat-shortlisted');
+
+    // Initialize Auth Session Check on load
+    window.addEventListener('DOMContentLoaded', checkSession);
+
+    async function checkSession() {
+      try {
+        const response = await fetch('/api/admin/status');
+        const status = await response.json();
+        
+        if (status.loggedIn) {
+          authenticatedUser = status.user;
+          adminUserDisplay.textContent = authenticatedUser;
+          showDashboard();
+        } else {
+          showLogin();
+        }
+      } catch (err) {
+        console.error('Session verification error:', err);
+        showLogin();
+      }
+    }
+
+    function showLogin() {
+      loginContainer.style.display = 'flex';
+      dashboardContainer.style.display = 'none';
+      document.body.className = 'admin-login-body';
+    }
+
+    function showDashboard() {
+      loginContainer.style.display = 'none';
+      dashboardContainer.style.display = 'grid';
+      document.body.className = '';
+      loadStats();
+      loadSubmissions();
+    }
+
+    // Login Submission Handler
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginErrorBanner.classList.remove('active');
+
+      const payload = {
+        username: usernameInput.value,
+        password: passwordInput.value
+      };
+
+      try {
+        const response = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          authenticatedUser = usernameInput.value;
+          adminUserDisplay.textContent = authenticatedUser;
+          loginForm.reset();
+          showDashboard();
+        } else {
+          loginErrorBanner.textContent = result.error || 'Invalid credentials.';
+          loginErrorBanner.classList.add('active');
+        }
+      } catch (err) {
+        loginErrorBanner.textContent = 'Server connection error.';
+        loginErrorBanner.classList.add('active');
+      }
+    });
+
+    // Logout Handler
+    logoutBtn.addEventListener('click', async () => {
+      try {
+        const response = await fetch('/api/admin/logout', { method: 'POST' });
+        if (response.ok) {
+          authenticatedUser = null;
+          showLogin();
+        }
+      } catch (err) {
+        alert('Failed to log out properly. Please try again.');
+      }
+    });
+
+    // Load Metrics
+    async function loadStats() {
+      try {
+        const response = await fetch('/api/admin/stats');
+        if (response.ok) {
+          const res = await response.json();
+          const stats = res.data;
+          statTotal.textContent = stats.total;
+          statPending.textContent = stats.pending;
+          statReviewed.textContent = stats.reviewed;
+          statShortlisted.textContent = stats.shortlisted;
+        }
+      } catch (err) {
+        console.error('Error fetching statistics:', err);
+      }
+    }
+
+    // Load Submissions List
+    async function loadSubmissions() {
+      try {
+        const response = await fetch('/api/admin/submissions');
+        if (response.ok) {
+          const res = await response.json();
+          submissionsList = res.data;
+          renderTable();
+        } else {
+          tableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--danger); padding: 3rem;">Authentication Expired. Please reload or log in again.</td></tr>`;
+        }
+      } catch (err) {
+        tableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--danger); padding: 3rem;">Network issue loading applications.</td></tr>`;
+      }
+    }
+
+    // Filter and Search submissions
+    function getFilteredSubmissions() {
+      const query = searchInput.value.toLowerCase().trim();
+      const areaFilter = filterInterest.value;
+      const statusFilter = filterStatus.value;
+
+      return submissionsList.filter(s => {
+        const matchesQuery = !query || 
+          s.name.toLowerCase().includes(query) || 
+          s.email.toLowerCase().includes(query) || 
+          s.message.toLowerCase().includes(query);
+          
+        const matchesArea = areaFilter === 'all' || s.interest === areaFilter;
+        const matchesStatus = statusFilter === 'all' || s.status === statusFilter;
+
+        return matchesQuery && matchesArea && matchesStatus;
+      });
+    }
+
+    // Render Table Row Elements
+    function renderTable() {
+      const filtered = getFilteredSubmissions();
+      
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 4rem;">No matching candidate submissions found.</td></tr>`;
+        return;
+      }
+
+      tableBody.innerHTML = '';
+      
+      filtered.forEach(sub => {
+        const row = document.createElement('tr');
+        
+        // Date formatting
+        const dateObj = new Date(sub.created_at);
+        const formattedDate = dateObj.toLocaleDateString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        }) + '<br><span style="font-size:0.75rem; color: var(--text-muted);">' + dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) + '</span>';
+
+        // Message text expander styling
+        const isLongText = sub.message.length > 120;
+        const dispText = isLongText ? sub.message.substring(0, 120) + '...' : sub.message;
+        const textMarkup = isLongText 
+          ? `<span class="message-text-short">${dispText}</span>
+             <span class="message-text-full" style="display:none;">${sub.message}</span>
+             <button class="btn-text-toggle" style="background:none; border:none; color:var(--primary); font-size:0.8rem; cursor:pointer; margin-left:0.5rem; outline:none;" onclick="toggleMessageText(this)">Read More</button>`
+          : `<span>${sub.message}</span>`;
+
+        row.innerHTML = `
+          <td><strong style="color: var(--text-primary);">${escapeHTML(sub.name)}</strong></td>
+          <td>
+            <a href="mailto:${escapeHTML(sub.email)}" style="color: var(--primary); text-decoration: none;">${escapeHTML(sub.email)}</a>
+          </td>
+          <td><span style="font-size: 0.9rem;">${escapeHTML(sub.interest)}</span></td>
+          <td><div style="line-height: 1.4;">${textMarkup}</div></td>
+          <td>${formattedDate}</td>
+          <td>
+            <select class="admin-action-select" onchange="updateStatus('${sub.id}', this.value)">
+              <option value="Pending" ${sub.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option value="Reviewed" ${sub.status === 'Reviewed' ? 'selected' : ''}>Reviewed</option>
+              <option value="Shortlisted" ${sub.status === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option>
+            </select>
+          </td>
+          <td style="text-align: center;">
+            <button class="btn-delete" onclick="deleteEntry('${sub.id}', '${escapeHTML(sub.name.replace(/'/g, "\\'"))}')" title="Delete Entry">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Toggle statement message visibility
+    window.toggleMessageText = function(btn) {
+      const container = btn.parentNode;
+      const shortText = container.querySelector('.message-text-short');
+      const fullText = container.querySelector('.message-text-full');
+      
+      if (fullText.style.display === 'none') {
+        fullText.style.display = 'inline';
+        shortText.style.display = 'none';
+        btn.textContent = 'Read Less';
+      } else {
+        fullText.style.display = 'none';
+        shortText.style.display = 'inline';
+        btn.textContent = 'Read More';
+      }
+    };
+
+    // Update applicant status
+    window.updateStatus = async function(id, newStatus) {
+      try {
+        const response = await fetch(`/api/admin/submissions/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+
+        const result = await response.json();
+        if (response.ok && result.success) {
+          // Update in-memory state and refresh metrics
+          const sub = submissionsList.find(s => s.id === id);
+          if (sub) sub.status = newStatus;
+          loadStats();
+          
+          // Re-render only if currently filtering by status (to remove it if it no longer matches)
+          if (filterStatus.value !== 'all') {
+            renderTable();
+          }
+        } else {
+          alert(result.error || 'Failed to update candidate status.');
+          loadSubmissions(); // Revert select box state
+        }
+      } catch (err) {
+        alert('Network error updating candidate status.');
+        loadSubmissions();
+      }
+    };
+
+    // Delete candidate entry
+    window.deleteEntry = async function(id, name) {
+      if (!confirm(`Are you sure you want to permanently delete the application of "${name}"?`)) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/admin/submissions/${id}`, {
+          method: 'DELETE'
+        });
+
+        const result = await response.json();
+        if (response.ok && result.success) {
+          // Update local listing
+          submissionsList = submissionsList.filter(s => s.id !== id);
+          loadStats();
+          renderTable();
+        } else {
+          alert(result.error || 'Failed to delete record.');
+        }
+      } catch (err) {
+        alert('Network connection error deleting record.');
+      }
+    };
+
+    // Export CSV of currently filtered candidates
+    exportCsvBtn.addEventListener('click', () => {
+      const candidates = getFilteredSubmissions();
+      if (candidates.length === 0) {
+        alert('No applicant entries to export.');
+        return;
+      }
+
+      // Compose CSV headers and values
+      let csvContent = "data:text/csv;charset=utf-8,";
+      csvContent += "ID,Name,Email,Area of Interest,Statement,Applied Date,Status\r\n";
+
+      candidates.forEach(c => {
+        // Escaping CSV values (double quotes escape quotes)
+        const id = c.id;
+        const name = `"${c.name.replace(/"/g, '""')}"`;
+        const email = `"${c.email.replace(/"/g, '""')}"`;
+        const interest = `"${c.interest.replace(/"/g, '""')}"`;
+        const message = `"${c.message.replace(/"/g, '""').replace(/\r?\n|\r/g, " ")}"`;
+        const date = `"${new Date(c.created_at).toLocaleString()}"`;
+        const status = `"${c.status}"`;
+
+        csvContent += `${id},${name},${email},${interest},${message},${date},${status}\r\n`;
+      });
+
+      // Trigger browser download link
+      const encodedUri = encodeURI(csvContent);
+      const downloadAnchor = document.createElement("a");
+      downloadAnchor.setAttribute("href", encodedUri);
+      downloadAnchor.setAttribute("download", `SheCanFoundation_Submissions_${new Date().toISOString().split('T')[0]}.csv`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      document.body.removeChild(downloadAnchor);
+    });
+
+    // Helper functions
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str.replace(/[&<>'"]/g, 
+        tag => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          "'": '&#39;',
+          '"': '&quot;'
+        }[tag] || tag)
+      );
+    }
+
+    // Input listeners for real-time filter list
+    searchInput.addEventListener('input', renderTable);
+    filterInterest.addEventListener('change', renderTable);
+    filterStatus.addEventListener('change', renderTable);
+  </script>
+</body>
+</html>
